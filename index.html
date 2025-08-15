@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="nl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>SEO SERP Preview Tool</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main id="app" class="serp-tool">
+      <div class="card">
+        <div class="card-body">
+          <div class="grid grid-2">
+            <!-- Left column: inputs -->
+            <section>
+              <div class="form-row">
+                <label for="url">URL</label>
+                <div class="row-inline">
+                  <input type="text" id="url" placeholder="https://voorbeeld.com/pagina" />
+                  
+                </div>
+                <small class="hint">Tip: plak hier de uiteindelijke pagina-URL.</small>
+              </div>
+
+              <div class="form-row">
+                <label for="pageTitle">Pagina Titel</label>
+                <input type="text" id="pageTitle" placeholder="Voer je title tag in" />
+                <small class="hint">Advies: ~50–60 karakters (mobiel kan korter).</small>
+              </div>
+              <div class="form-row">
+  <div class="title-meter">
+    <div class="title-meter-track">
+      <div id="titleMeterFill" class="title-meter-fill" style="width:0%"></div>
+    </div>
+    <div class="title-meter-label">
+      <span id="titlePx">0</span>/<span id="titlePxMax">580</span> px
+    </div>
+  </div>
+  <!-- Verborgen measurer: zelfde styles als .serp-title voor nauwkeurige pixelmeting -->
+  <span id="titleMeasurer" class="serp-title title-measurer" aria-hidden="true"></span>
+</div>
+
+              <div class="form-row">
+                <label class="checkbox">
+                  <input type="checkbox" id="showDate" />
+                  <span>Toon datum in snippet</span>
+                </label>
+              </div>
+
+              <div class="form-row">
+                <label class="checkbox">
+                  <input type="checkbox" id="showRating" onchange="window.updateSerpPreview && window.updateSerpPreview()" />
+                  <span>Toon beoordelingssterren</span>
+                </label>
+              </div>
+              <!-- Offer (prijs & voorraad) -->
+<div class="form-row">
+  <label class="checkbox">
+    <input type="checkbox" id="showOffer" />
+    <span>Toon prijs & voorraad</span>
+  </label>
+</div>
+
+
+            </section>
+
+            <!-- Right column: description -->
+            <section>
+              <div class="form-row">
+                <label for="metaDescription">Meta Description</label>
+                <textarea id="metaDescription" rows="6" placeholder="Voer je meta description in (advies: 125–160 karakters)."></textarea>
+              </div>
+            </section>
+          </div>
+        </div>
+
+        <!-- Preview -->
+        <div class="card-footer">
+  <div class="toolbar">
+    <label class="radio">
+      <input type="radio" name="previewType" id="desktopPreview" value="desktop" checked />
+      <span>Desktop</span>
+    </label>
+    <label class="radio">
+      <input type="radio" name="previewType" id="mobilePreview" value="mobile" />
+      <span>Mobile</span>
+    </label>
+    <button id="download" class="btn">Download</button>
+  </div>
+
+  <div id="previewContainer" class="serp-preview">
+    <div id="serpResult" class="serp-entry desktop">
+      <div class="serp-header">
+        <div class="serp-favicon-wrap">
+          <img id="favicon" src="https://www.google.com/s2/favicons?sz=64&domain=example.com" alt="favicon" width="18" height="18" />
+        </div>
+        <div class="serp-host">
+          <div id="serpSite" class="serp-site">voorbeeld.com</div>
+          <div id="serpUrl" class="serp-url">https://example.com</div>
+        </div>
+      </div>
+
+      <div id="serpTitle" class="serp-title">Dit is een voorbeeld Title tag</div>
+
+      <div class="serp-description-wrap">
+        <span id="serpDate" class="serp-date" hidden>15 aug. · </span>
+        <span id="serpDescription" class="serp-description">
+          This is the example of a Google SERP snippet. Google kan zelf herschrijven op basis van de query.
+        </span>
+      </div>
+
+      <!-- Prijs & voorraad in de SERP -->
+      <div id="serpOffer" class="serp-offer" hidden>
+        <span id="serpPrice" class="serp-price">€1.329,00</span>
+        <span class="serp-offer-sep"> · </span>
+        <span id="serpStock" class="serp-stock">Op voorraad</span>
+      </div>
+
+      <!-- Beoordelingssterren (los van offer!) -->
+      <div id="serpRating" class="serp-rating" hidden>
+        <span class="serp-rating-star">
+          <svg xmlns="http://www.w3.org/2000/svg" width="14" viewBox="0 0 23.44 19"><polygon fill="#fdd663" points="10,15.27 16.18,19 14.54,11.97 20,7.24 12.81,6.63 10,0 7.19,6.63 0,7.24 5.46,11.97 3.82,19"/></svg>
+          <svg xmlns="http://www.w3.org/2000/svg" width="14" viewBox="0 0 23.44 19"><polygon fill="#fdd663" points="10,15.27 16.18,19 14.54,11.97 20,7.24 12.81,6.63 10,0 7.19,6.63 0,7.24 5.46,11.97 3.82,19"/></svg>
+          <svg xmlns="http://www.w3.org/2000/svg" width="14" viewBox="0 0 23.44 19"><polygon fill="#fdd663" points="10,15.27 16.18,19 14.54,11.97 20,7.24 12.81,6.63 10,0 7.19,6.63 0,7.24 5.46,11.97 3.82,19"/></svg>
+          <svg xmlns="http://www.w3.org/2000/svg" width="14" viewBox="0 0 23.44 19"><polygon fill="#fdd663" points="10,15.27 16.18,19 14.54,11.97 20,7.24 12.81,6.63 10,0 7.19,6.63 0,7.24 5.46,11.97 3.82,19"/></svg>
+          <svg xmlns="http://www.w3.org/2000/svg" width="14" viewBox="0 0 23.44 19"><polygon fill="#fdd663" points="10,15.27 16.18,19 14.54,11.97 20,7.24 12.81,6.63 10,0 7.19,6.63 0,7.24 5.46,11.97 3.82,19"/></svg>
+        </span>
+        <span>4,9</span>
+        <span> · </span>
+        <span>(950)</span>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+          <p class="disclaimer">
+            <strong>Let op:</strong> Dit is een visuele benadering van Google’s weergave. Google kan title/description herschrijven.
+          </p>
+        </div>
+      </div>
+    </main>
+
+    <!-- html2canvas voor download (extern via CDN) -->
+    <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+    <script src="./script.js"></script>
+  </body>
+</html>
